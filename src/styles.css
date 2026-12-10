@@ -154,3 +154,37 @@
     color: var(--color-foreground);
   }
 }
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #1e1030;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes cubeSpinRight {
+  0% { transform: translateZ(calc(var(--cube-z, 140px) * -1)) rotateY(0deg); }
+  100% { transform: translateZ(calc(var(--cube-z, 140px) * -1)) rotateY(360deg); }
+}
+
+@keyframes cubeSpinLeft {
+  0% { transform: translateZ(calc(var(--cube-z, 140px) * -1)) rotateY(0deg); }
+  100% { transform: translateZ(calc(var(--cube-z, 140px) * -1)) rotateY(-360deg); }
+}
+
+.animate-cube-right { animation: cubeSpinRight 22s linear infinite; }
+.animate-cube-left { animation: cubeSpinLeft 22s linear infinite; }

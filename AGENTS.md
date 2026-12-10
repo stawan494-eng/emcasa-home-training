@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The landing page was imported from GitHub repo stawan494-eng/emcasa.treino (Google AI Studio, Vite); its content lives in src/data/landingContent.ts and sections in src/components. Why: keep text edits in one data file.

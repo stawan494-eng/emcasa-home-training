@@ -1,23 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { LandingPage } from "@/components/LandingPage";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Exercício em Casa - Assine agora" },
+      {
+        name: "description",
+        content:
+          "Seque a pochete e defina cintura em até 30 dias treinando em casa. Apenas 20 minutos por dia com mais de 250 treinos em vídeo.",
+      },
+      { property: "og:title", content: "Exercício em Casa - Assine agora" },
+      {
+        property: "og:description",
+        content:
+          "Seque a pochete e defina cintura em até 30 dias treinando em casa. Apenas 20 minutos por dia com mais de 250 treinos em vídeo.",
+      },
+    ],
+  }),
+  component: LandingPage,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}

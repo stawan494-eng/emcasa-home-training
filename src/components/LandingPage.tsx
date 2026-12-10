@@ -334,15 +334,28 @@ export function LandingPage() {
                     key={benefit.id}
                     className="rounded-2xl border border-amber-200/80 bg-white p-6 text-center shadow-sm"
                   >
-                    <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center">
-                      <ResilientImage
-                        src={benefit.iconUrl}
-                        alt={benefit.title}
-                        className="h-12 w-12 object-contain"
-                        fallbackTitle=""
-                        aspectClass="h-12 w-12"
+                    {benefit.photo ? (
+                      <div
+                        role="img"
+                        aria-label={benefit.title}
+                        className="mx-auto mb-3 h-20 w-20 rounded-full border-2 border-fuchsia-400 bg-no-repeat shadow-md ring-4 ring-fuchsia-100 sm:h-24 sm:w-24"
+                        style={{
+                          backgroundImage: `url(${benefit.photo.url})`,
+                          backgroundSize: benefit.photo.size,
+                          backgroundPosition: benefit.photo.position,
+                        }}
                       />
-                    </div>
+                    ) : (
+                      <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center">
+                        <ResilientImage
+                          src={benefit.iconUrl}
+                          alt={benefit.title}
+                          className="h-12 w-12 object-contain"
+                          fallbackTitle=""
+                          aspectClass="h-12 w-12"
+                        />
+                      </div>
+                    )}
                     <h3 className="font-display text-xl font-bold text-fuchsia-600">
                       {benefit.title}
                     </h3>
@@ -370,15 +383,28 @@ export function LandingPage() {
                     key={benefit.id}
                     className="rounded-2xl border border-amber-200/80 bg-white p-6 text-center shadow-sm"
                   >
-                    <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center">
-                      <ResilientImage
-                        src={benefit.iconUrl}
-                        alt={benefit.title}
-                        className="h-12 w-12 object-contain"
-                        fallbackTitle=""
-                        aspectClass="h-12 w-12"
+                    {benefit.photo ? (
+                      <div
+                        role="img"
+                        aria-label={benefit.title}
+                        className="mx-auto mb-3 h-20 w-20 rounded-full border-2 border-fuchsia-400 bg-no-repeat shadow-md ring-4 ring-fuchsia-100 sm:h-24 sm:w-24"
+                        style={{
+                          backgroundImage: `url(${benefit.photo.url})`,
+                          backgroundSize: benefit.photo.size,
+                          backgroundPosition: benefit.photo.position,
+                        }}
                       />
-                    </div>
+                    ) : (
+                      <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center">
+                        <ResilientImage
+                          src={benefit.iconUrl}
+                          alt={benefit.title}
+                          className="h-12 w-12 object-contain"
+                          fallbackTitle=""
+                          aspectClass="h-12 w-12"
+                        />
+                      </div>
+                    )}
                     <h3 className="font-display text-xl font-bold text-fuchsia-600">
                       {benefit.title}
                     </h3>
@@ -475,7 +501,7 @@ export function LandingPage() {
             <div className="mx-auto mb-5 flex justify-center">
               <ResilientImage
                 src={BRAND_ASSETS.guaranteeBadge}
-                alt="Selo de Garantia de Resultados em 30 dias"
+                alt="Selo de Garantia incondicional cintura fina em 30 dias"
                 className="h-44 w-auto object-contain"
                 fallbackTitle="Garantia de 30 Dias"
                 fallbackSubtitle="Resultados comprovados ou seu dinheiro de volta"
@@ -484,7 +510,7 @@ export function LandingPage() {
             </div>
 
             <h2 className="font-display text-3xl font-bold tracking-tight text-purple-800 text-balance sm:text-4xl">
-              Garantia de Resultados em 30 dias*
+              Garantia incondicional cintura fina em 30 dias
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-purple-900">

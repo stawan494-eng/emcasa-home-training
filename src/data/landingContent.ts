@@ -1,3 +1,5 @@
+import bumbumPhoto from '@/assets/bumbum.png.asset.json';
+import barrigaPhoto from '@/assets/barriga.png.asset.json';
 export interface DeliverableItem {
   id: string;
   number: string;
@@ -14,6 +16,8 @@ export interface BenefitItem {
   title: string;
   description: string;
   iconUrl: string;
+  /** Optional photo shown cropped inside the circle instead of the icon. */
+  photo?: { url: string; size: string; position: string };
 }
 
 export interface FaqItem {
@@ -249,6 +253,7 @@ export const BENEFITS: BenefitItem[] = [
     description: 'Empinado, sem dores lombares e com muito menos celulites.',
     iconUrl:
       'https://rockfunnelsliveincluster.blob.core.windows.net/tenants/ismv2syy4uk4rorgplpu7q/images/W4HBnnQxrE2r3nbsHdTAsg.png',
+    photo: { url: bumbumPhoto.url, size: '290% auto', position: '93% 59%' },
   },
   {
     id: 'barriga',
@@ -256,6 +261,7 @@ export const BENEFITS: BenefitItem[] = [
     description: 'Cintura mais fina, perda de gordura localizada e tratamento da diástase.',
     iconUrl:
       'https://rockfunnelsliveincluster.blob.core.windows.net/tenants/ismv2syy4uk4rorgplpu7q/images/3kLQuNluJU2943FeWReNqg.png',
+    photo: { url: barrigaPhoto.url, size: '250% auto', position: '95% 33%' },
   },
   {
     id: 'metabolismo',

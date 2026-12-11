@@ -1,5 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ResilientImage } from '@/components/ResilientImage';
 import { LandingPage } from '@/components/LandingPage';
 import { TestimonialsCarousel } from '@/components/TestimonialsCarousel';
 import type { TransformationItem } from '@/data/landingContent';
@@ -89,5 +90,16 @@ describe('Pausa temporária dos depoimentos', () => {
     expect(animation).toHaveStyle({ animationPlayState: 'paused' });
     fireEvent.keyUp(control, { key: ' ' });
     expect(animation).toHaveStyle({ animationPlayState: 'running' });
+  });
+});
+
+
+describe('Proteção de imagens ao segurar', () => {
+  it('impede o menu de imagem e o arraste nativo', () => {
+    render(<ResilientImage src="https://example.com/photo.png" alt="Foto do programa" protectInteractions />);
+    const image = screen.getByRole('img', { name: 'Foto do programa' });
+    expect(image).toHaveAttribute('draggable', 'false');
+    expect(fireEvent.contextMenu(image)).toBe(false);
+    expect(fireEvent.dragStart(image)).toBe(false);
   });
 });

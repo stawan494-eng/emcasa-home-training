@@ -162,7 +162,7 @@ export function LandingPage() {
         {/* What You Receive Section */}
         <section
           id="programa"
-          className="border-t border-white/15 bg-gradient-to-r from-fuchsia-600 via-purple-700 to-purple-900 px-4 py-16 text-white sm:px-6 lg:py-20"
+          className="border-t border-white/15 bg-gradient-to-r from-fuchsia-600 via-purple-700 to-purple-900 px-4 py-10 text-white sm:px-6 sm:py-16 lg:py-20"
         >
           <div className="mx-auto max-w-6xl">
             <div className="mx-auto max-w-2xl text-center">
@@ -257,7 +257,7 @@ export function LandingPage() {
         </section>
 
         {/* Social Proof / Transformations Section */}
-        <section id="resultados" className="overflow-x-clip bg-fuchsia-50/60 px-4 py-16 sm:px-6 lg:py-20">
+        <section id="resultados" className="overflow-x-clip bg-fuchsia-50/60 px-4 py-10 sm:px-6 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-6xl">
             <div className="mx-auto max-w-2xl text-center">
               <div
@@ -310,7 +310,7 @@ export function LandingPage() {
         </section>
 
         {/* Benefits Section */}
-        <section id="beneficios" className="bg-amber-100/80 px-4 py-16 sm:px-6 lg:py-20">
+        <section id="beneficios" className="bg-amber-100/80 px-4 py-10 sm:px-6 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-6xl">
             <div className="mx-auto max-w-2xl text-center">
               <h2 className="font-display text-3xl font-bold tracking-tight text-purple-800 text-balance sm:text-4xl">
@@ -444,7 +444,7 @@ export function LandingPage() {
         {/* Biotype & Metabolism Section */}
         <section
           id="biotipo"
-          className="bg-gradient-to-tr from-purple-900 via-purple-800 to-fuchsia-600 px-4 py-16 text-center text-white sm:px-6 lg:py-20"
+          className="bg-gradient-to-tr from-purple-900 via-purple-800 to-fuchsia-600 px-4 py-10 text-center text-white sm:px-6 sm:py-16 lg:py-20"
         >
           <div className="mx-auto max-w-3xl">
             <div className="mx-auto mb-6 flex justify-center">
@@ -492,13 +492,13 @@ export function LandingPage() {
         </section>
 
         {/* 30-Day Guarantee Section */}
-        <section id="garantia" className="bg-white px-4 py-16 sm:px-6 lg:py-20">
-          <div className="mx-auto max-w-4xl rounded-3xl border border-purple-200/70 bg-slate-50/70 p-8 text-center sm:p-12">
+        <section id="garantia" className="bg-white px-4 py-10 sm:px-6 sm:py-16 lg:py-20">
+          <div className="mx-auto max-w-4xl rounded-3xl border border-purple-200/70 bg-slate-50/70 p-5 text-center sm:p-12">
             <div className="mx-auto mb-5 flex justify-center">
               <ResilientImage
                 src={BRAND_ASSETS.guaranteeBadge}
                 alt="Selo de Garantia incondicional cintura fina em 30 dias"
-                className="h-44 w-auto object-contain"
+                className="h-36 max-w-full object-contain sm:h-44"
                 fallbackTitle="Garantia de 30 Dias"
                 fallbackSubtitle="Resultados comprovados ou seu dinheiro de volta"
                 aspectClass="h-40 w-52"
@@ -523,20 +523,20 @@ export function LandingPage() {
                 href={CHECKOUT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full cursor-pointer rounded-full bg-[#119A20] px-10 py-3.5 text-lg font-bold text-white shadow-sm transition-colors duration-150 hover:bg-[#0D831A] sm:w-auto whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700"
+                className="w-full cursor-pointer rounded-full bg-[#119A20] px-6 py-3.5 text-lg font-bold text-white shadow-sm transition-colors duration-150 hover:bg-[#0D831A] sm:w-auto whitespace-normal shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700"
               >
                 Começar Agora
               </a>
-              <div className="inline-flex items-center gap-2 text-xs font-medium text-slate-600">
-                <ShieldCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                <span>7 dias de garantia incondicional + 30 dias de garantia de resultados</span>
+              <div className="grid w-full max-w-sm grid-cols-[auto_minmax(0,1fr)] items-start gap-2 text-left text-xs leading-relaxed font-medium text-slate-600">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                <span className="min-w-0 text-balance">7 dias de garantia incondicional + 30 dias de garantia de resultados</span>
               </div>
             </div>
           </div>
         </section>
 
         {/* FAQ Accordion Section */}
-        <section id="duvidas" className="bg-fuchsia-50/70 px-4 py-16 sm:px-6 lg:py-20">
+        <section id="duvidas" className="bg-fuchsia-50/70 px-4 py-10 sm:px-6 sm:py-16 lg:py-20">
           <div className="mx-auto max-w-3xl">
             <h2 className="text-center font-display text-3xl font-bold tracking-tight text-purple-800 sm:text-4xl">
               Dúvidas Frequentes
@@ -605,7 +605,7 @@ export function LandingPage() {
               href={CHECKOUT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-block w-full cursor-pointer rounded-full bg-[#119A20] px-10 py-4 text-lg font-bold text-white shadow-lg transition-colors duration-150 hover:bg-[#0D831A] sm:w-auto whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="mt-6 inline-block w-full cursor-pointer rounded-full bg-[#119A20] px-10 py-4 text-lg font-bold text-white shadow-lg transition-colors duration-150 hover:bg-[#0D831A] sm:w-auto whitespace-normal shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Começar agora
             </a>
@@ -616,7 +616,7 @@ export function LandingPage() {
       {/* Quiet Footer */}
       <footer className="bg-gradient-to-r from-purple-900 to-fuchsia-700 px-4 py-8 text-center text-purple-100 sm:px-6">
         <div className="mx-auto flex max-w-6xl items-center justify-center">
-          <p className="text-xs text-purple-100/90">
+          <p className="text-xs leading-relaxed break-words text-purple-100/90">
             Dúvidas ou suporte: contato@exercicioemcasa.treino.com.br · *Resultados variam conforme dedicação individual.
           </p>
         </div>

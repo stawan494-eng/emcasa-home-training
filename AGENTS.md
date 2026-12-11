@@ -34,3 +34,5 @@ use the editor.
 
 - Keep the purchase destination in `CHECKOUT_URL` in `src/data/landingContent.ts`; purchase CTAs are external anchors with new-tab isolation, so all sections share one destination without modal state.
 - Use pointer capture for testimonial press-and-hold pause, releasing on pointer up, cancellation, capture loss or blur; this prevents a pause sticking when release happens outside the cube.
+
+- Offer card images opt into `protectInteractions` to disable native drag, hit testing and touch callout while retaining alt text; keep this protection scoped to offers so testimonial interactions remain unchanged.

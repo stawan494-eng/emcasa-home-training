@@ -1,5 +1,5 @@
-# Alterações atuais
-- [x] Atualizar e-mail de suporte em toda a página.
-- [x] Direcionar todos os botões ao checkout em nova aba e remover formulário.
-- [x] Pausar cubos somente enquanto pressionados.
-- [x] Verificar testes e comportamento no computador e celular.
+# Ajustes atuais
+- [x] Ajustar espaços e texto da garantia no celular.
+- [x] Impedir menu e arraste somente das imagens da oferta ao segurar.
+- [x] Manter os depoimentos sem mudanças, conforme esclarecimento do usuário.
+- [x] Conferir a página em larguras de celular e computador.

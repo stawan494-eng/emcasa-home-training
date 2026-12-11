@@ -9,6 +9,7 @@ interface ResilientImageProps {
   fallbackSubtitle?: string;
   aspectClass?: string;
   loading?: 'lazy' | 'eager';
+  protectInteractions?: boolean;
 }
 
 export function ResilientImage({
@@ -19,6 +20,7 @@ export function ResilientImage({
   fallbackSubtitle,
   aspectClass = 'aspect-[4/3]',
   loading = 'lazy',
+  protectInteractions = false,
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -48,8 +50,12 @@ export function ResilientImage({
       alt={alt}
       loading={loading}
       referrerPolicy="no-referrer"
+      draggable={protectInteractions ? false : undefined}
+      onContextMenu={(event) => { if (protectInteractions) event.preventDefault(); }}
+      onDragStart={(event) => { if (protectInteractions) event.preventDefault(); }}
+      style={protectInteractions ? { WebkitTouchCallout: 'none' } : undefined}
       onError={() => setHasError(true)}
-      className={className}
+      className={`${protectInteractions ? 'pointer-events-none select-none' : ''} ${className}`}
     />
   );
 }

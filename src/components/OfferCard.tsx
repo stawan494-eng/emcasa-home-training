@@ -38,10 +38,14 @@ export function OfferCard({
           <strong className="font-bold text-slate-900">novos treinos todos os meses</strong>.
         </p>
 
-        <div className="relative mx-auto mt-6 grid max-w-md grid-cols-12 items-end overflow-hidden rounded-2xl border border-purple-100 bg-gradient-to-br from-purple-50 via-white to-fuchsia-50 px-3 pt-4">
+        <div
+          onContextMenu={(event) => event.preventDefault()}
+          className="relative mx-auto mt-6 grid max-w-md grid-cols-12 items-end overflow-hidden rounded-2xl border border-purple-100 bg-gradient-to-br from-purple-50 via-white to-fuchsia-50 px-3 pt-4"
+        >
           <div className="relative z-10 col-span-7 flex flex-col items-center pb-3">
             <div className="w-full overflow-hidden rounded-xl border border-purple-200/80 bg-white p-1.5 shadow-md">
               <ResilientImage
+                protectInteractions
                 src={DELIVERABLES[0]?.image ?? ''}
                 alt="Plataforma Exercício em Casa com mais de 250 treinos"
                 className="h-32 w-full rounded-lg object-contain sm:h-36"
@@ -52,6 +56,7 @@ export function OfferCard({
             <div className="-mt-5 mr-1 ml-auto grid w-[88%] grid-cols-2 gap-1.5">
               <div className="overflow-hidden rounded-lg border border-purple-200/90 bg-white p-1 shadow">
                 <ResilientImage
+                  protectInteractions
                   src={DELIVERABLES[1]?.image ?? ''}
                   alt="Treinos rápidos para emagrecer"
                   className="h-14 w-full object-contain sm:h-16"
@@ -61,6 +66,7 @@ export function OfferCard({
               </div>
               <div className="overflow-hidden rounded-lg border border-purple-200/90 bg-white p-1 shadow">
                 <ResilientImage
+                  protectInteractions
                   src={DELIVERABLES[3]?.image ?? ''}
                   alt="Exercícios para secar a barriga"
                   className="h-14 w-full object-contain sm:h-16"
@@ -73,6 +79,7 @@ export function OfferCard({
 
           <div className="col-span-5 flex justify-end self-end">
             <ResilientImage
+              protectInteractions
               src="/assets/aistudio/image_5d1e8375.png"
               alt="Mulher com abdômen definido representando resultados do programa"
               className="h-52 w-full rounded-t-xl object-cover object-top sm:h-60"
@@ -111,7 +118,7 @@ export function OfferCard({
           href={CHECKOUT_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-[#119A20] px-8 py-4 text-base font-extrabold uppercase tracking-wide text-white shadow-[0_10px_25px_-5px_rgba(17,154,32,0.5)] transition-all duration-150 hover:bg-[#0D831A] active:scale-[0.99] sm:text-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#119A20]"
+          className="mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#119A20] px-4 sm:gap-3 sm:px-8 py-4 text-base font-extrabold uppercase tracking-wide text-white shadow-[0_10px_25px_-5px_rgba(17,154,32,0.5)] transition-all duration-150 hover:bg-[#0D831A] active:scale-[0.99] sm:text-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#119A20]"
         >
           <ShoppingCart className="h-5 w-5 shrink-0" aria-hidden="true" />
           <span>SIM, QUERO COMEÇAR AGORA</span>

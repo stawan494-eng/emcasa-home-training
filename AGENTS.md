@@ -31,3 +31,6 @@ use the editor.
 
 ## Project rules
 - The landing page was imported from GitHub repo stawan494-eng/emcasa.treino (Google AI Studio, Vite); its content lives in src/data/landingContent.ts and sections in src/components. Why: keep text edits in one data file.
+
+- Keep the purchase destination in `CHECKOUT_URL` in `src/data/landingContent.ts`; purchase CTAs are external anchors with new-tab isolation, so all sections share one destination without modal state.
+- Use pointer capture for testimonial press-and-hold pause, releasing on pointer up, cancellation, capture loss or blur; this prevents a pause sticking when release happens outside the cube.

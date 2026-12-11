@@ -40,8 +40,13 @@ function TestimonialCubeCard({
 }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const [halfDepth, setHalfDepth] = useState(140);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isPinnedPaused, setIsPinnedPaused] = useState(false);
+  const [isHeld, setIsHeld] = useState(false);
+
+  useEffect(() => {
+    const release = () => setIsHeld(false);
+    window.addEventListener('blur', release);
+    return () => window.removeEventListener('blur', release);
+  }, []);
 
   useEffect(() => {
     const el = stageRef.current;
@@ -61,11 +66,10 @@ function TestimonialCubeCard({
     return () => observer.disconnect();
   }, []);
 
-  const isPaused = isHovered || isPinnedPaused;
   const cubeVars = {
     '--cube-z': `${halfDepth}px`,
     transformStyle: 'preserve-3d',
-    animationPlayState: isPaused ? 'paused' : 'running',
+    animationPlayState: isHeld ? 'paused' : 'running',
   } as CSSProperties;
 
   return (
@@ -77,20 +81,31 @@ function TestimonialCubeCard({
         ref={stageRef}
         role="button"
         tabIndex={0}
-        aria-pressed={isPinnedPaused}
-        aria-label={`${item.caption} - ${item.result}. Passe o mouse ou toque para pausar a leitura.`}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        onFocus={() => setIsHovered(true)}
-        onBlur={() => setIsHovered(false)}
-        onClick={() => setIsPinnedPaused((prev) => !prev)}
+        aria-pressed={isHeld}
+        aria-label={`${item.caption} - ${item.result}. Clique e segure ou mantenha o toque para pausar a leitura; solte para continuar.`}
+        onPointerDown={(e) => {
+          if (!e.isPrimary || e.button !== 0) return;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          setIsHeld(true);
+        }}
+        onPointerUp={() => setIsHeld(false)}
+        onPointerCancel={() => setIsHeld(false)}
+        onLostPointerCapture={() => setIsHeld(false)}
+        onContextMenu={(e) => e.preventDefault()}
+        onBlur={() => setIsHeld(false)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            setIsPinnedPaused((prev) => !prev);
+            setIsHeld(true);
           }
         }}
-        className="relative w-full cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-700"
+        onKeyUp={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setIsHeld(false);
+          }
+        }}
+        className="relative w-full touch-pan-y cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-700"
       >
         <div
           aria-hidden="true"

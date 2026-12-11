@@ -35,6 +35,8 @@ export interface TransformationItem {
   result: string;
 }
 
+export const CHECKOUT_URL = 'https://pay.cakto.com.br/3a48un8_1445326';
+
 export const BRAND_ASSETS = {
   logoWhite:
     'https://rockfunnelsliveincluster.blob.core.windows.net/tenants/ismv2syy4uk4rorgplpu7q/images/vsns0e5B0uUzKFELsTcRA.png',
@@ -317,7 +319,7 @@ export const FAQS: FaqItem[] = [
     number: '05',
     question: 'E se eu não gostar do programa?',
     answer: [
-      'Nós te damos 7 dias para experimentar e, caso você não se adapte por algum motivo ao programa, basta nos mandar um email para contato@exercicioemcasa.com.br solicitando reembolso do seu pagamento. Simples assim!',
+      'Nós te damos 7 dias para experimentar e, caso você não se adapte por algum motivo ao programa, basta nos mandar um email para contato@exercicioemcasa.treino.com.br solicitando reembolso do seu pagamento. Simples assim!',
     ],
   },
   {

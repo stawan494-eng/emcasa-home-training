@@ -1,17 +1,15 @@
 import { ShoppingCart } from 'lucide-react';
-import { DELIVERABLES } from '../data/landingContent';
+import { CHECKOUT_URL, DELIVERABLES } from '../data/landingContent';
 import { ResilientImage } from './ResilientImage';
 
 interface OfferCardProps {
   viewerCount: number;
   todayFormatted: string;
-  onEnroll: () => void;
 }
 
 export function OfferCard({
   viewerCount,
   todayFormatted,
-  onEnroll,
 }: OfferCardProps) {
   return (
     <div className="mx-auto mt-12 max-w-lg rounded-[26px] bg-gradient-to-br from-purple-700 via-fuchsia-600 to-purple-800 p-[3px] shadow-[0_20px_50px_-12px_rgba(109,0,184,0.35)] ring-4 ring-purple-500/15">
@@ -109,14 +107,15 @@ export function OfferCard({
           <span className="text-2xl sm:text-3xl">,90</span>
         </div>
 
-        <button
-          type="button"
-          onClick={onEnroll}
+        <a
+          href={CHECKOUT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-[#119A20] px-8 py-4 text-base font-extrabold uppercase tracking-wide text-white shadow-[0_10px_25px_-5px_rgba(17,154,32,0.5)] transition-all duration-150 hover:bg-[#0D831A] active:scale-[0.99] sm:text-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#119A20]"
         >
           <ShoppingCart className="h-5 w-5 shrink-0" aria-hidden="true" />
           <span>SIM, QUERO COMEÇAR AGORA</span>
-        </button>
+        </a>
       </div>
     </div>
   );

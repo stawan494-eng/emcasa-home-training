@@ -9,18 +9,17 @@ import {
 import {
   BENEFITS,
   BRAND_ASSETS,
+  CHECKOUT_URL,
   DELIVERABLES,
   FAQS,
   TRANSFORMATIONS,
 } from '@/data/landingContent';
 import { ResilientImage } from '@/components/ResilientImage';
-import { EnrollmentModal } from '@/components/EnrollmentModal';
 import { TestimonialsCarousel } from '@/components/TestimonialsCarousel';
 import { PurchaseToast } from '@/components/PurchaseToast';
 import { OfferCard } from '@/components/OfferCard';
 
 export function LandingPage() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [openFaqId, setOpenFaqId] = useState<string>(FAQS[0]?.id ?? '');
   const [viewerCount, setViewerCount] = useState<number>(41);
 
@@ -97,7 +96,6 @@ export function LandingPage() {
     };
   }, []);
 
-  const openEnrollment = () => setIsModalOpen(true);
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
@@ -286,7 +284,6 @@ export function LandingPage() {
             <OfferCard
               viewerCount={viewerCount}
               todayFormatted={todayFormatted}
-              onEnroll={openEnrollment}
             />
 
             <div className="mt-9 flex justify-center">
@@ -419,7 +416,6 @@ export function LandingPage() {
             <OfferCard
               viewerCount={viewerCount}
               todayFormatted={todayFormatted}
-              onEnroll={openEnrollment}
             />
 
             <div className="mt-9 flex justify-center">
@@ -523,13 +519,14 @@ export function LandingPage() {
             </p>
 
             <div className="mt-7 flex flex-col items-center gap-4">
-              <button
-                type="button"
-                onClick={openEnrollment}
+              <a
+                href={CHECKOUT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full cursor-pointer rounded-full bg-[#119A20] px-10 py-3.5 text-lg font-bold text-white shadow-sm transition-colors duration-150 hover:bg-[#0D831A] sm:w-auto whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700"
               >
                 Começar Agora
-              </button>
+              </a>
               <div className="inline-flex items-center gap-2 text-xs font-medium text-slate-600">
                 <ShieldCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                 <span>7 dias de garantia incondicional + 30 dias de garantia de resultados</span>
@@ -604,13 +601,14 @@ export function LandingPage() {
             <p className="mt-3 text-lg text-fuchsia-50">
               Clique no botão abaixo e comece hoje mesmo a sua transformação.
             </p>
-            <button
-              type="button"
-              onClick={openEnrollment}
-              className="mt-6 w-full cursor-pointer rounded-full bg-[#119A20] px-10 py-4 text-lg font-bold text-white shadow-lg transition-colors duration-150 hover:bg-[#0D831A] sm:w-auto whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            <a
+              href={CHECKOUT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-block w-full cursor-pointer rounded-full bg-[#119A20] px-10 py-4 text-lg font-bold text-white shadow-lg transition-colors duration-150 hover:bg-[#0D831A] sm:w-auto whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Começar agora
-            </button>
+            </a>
           </div>
         </section>
       </main>
@@ -619,12 +617,11 @@ export function LandingPage() {
       <footer className="bg-gradient-to-r from-purple-900 to-fuchsia-700 px-4 py-8 text-center text-purple-100 sm:px-6">
         <div className="mx-auto flex max-w-6xl items-center justify-center">
           <p className="text-xs text-purple-100/90">
-            Dúvidas ou suporte: contato@exercicioemcasa.com.br · *Resultados variam conforme dedicação individual.
+            Dúvidas ou suporte: contato@exercicioemcasa.treino.com.br · *Resultados variam conforme dedicação individual.
           </p>
         </div>
       </footer>
 
-      <EnrollmentModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
       <PurchaseToast />
     </div>
   );

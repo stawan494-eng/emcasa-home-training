@@ -255,7 +255,7 @@ export const BENEFITS: BenefitItem[] = [
     description: 'Empinado, sem dores lombares e com muito menos celulites.',
     iconUrl:
       'https://rockfunnelsliveincluster.blob.core.windows.net/tenants/ismv2syy4uk4rorgplpu7q/images/W4HBnnQxrE2r3nbsHdTAsg.png',
-    photo: { url: bumbumPhoto.url, size: '290% auto', position: '93% 59%' },
+    photo: { url: bumbumPhoto.url, size: '190% auto', position: '100% 52%' },
   },
   {
     id: 'barriga',
@@ -263,7 +263,7 @@ export const BENEFITS: BenefitItem[] = [
     description: 'Cintura mais fina, perda de gordura localizada e tratamento da diástase.',
     iconUrl:
       'https://rockfunnelsliveincluster.blob.core.windows.net/tenants/ismv2syy4uk4rorgplpu7q/images/3kLQuNluJU2943FeWReNqg.png',
-    photo: { url: barrigaPhoto.url, size: '250% auto', position: '95% 33%' },
+    photo: { url: barrigaPhoto.url, size: '170% auto', position: '93% 40%' },
   },
   {
     id: 'metabolismo',

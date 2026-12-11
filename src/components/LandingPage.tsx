@@ -527,8 +527,8 @@ export function LandingPage() {
               >
                 Começar Agora
               </a>
-              <div className="grid w-full max-w-sm grid-cols-[auto_minmax(0,1fr)] items-start gap-2 text-left text-xs leading-relaxed font-medium text-slate-600">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+              <div className="mx-auto flex w-full max-w-xs flex-col items-center justify-center gap-1.5 text-center text-xs leading-relaxed font-medium text-slate-600">
+                <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
                 <span className="min-w-0 text-balance">7 dias de garantia incondicional + 30 dias de garantia de resultados</span>
               </div>
             </div>
